@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dipo Oladimeji | Business Analytics Portfolio</title>
+<meta name="description" content="Business analytics portfolio: Tableau dashboards, SQL, Python models and Excel analysis by Akinola (Dipo) Oladimeji, Ottawa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dxpo.github.io/">
+<meta property="og:title" content="Dipo Oladimeji | Business Analytics Portfolio">
+<meta property="og:description" content="Tableau dashboards, SQL, Python models and Excel analysis that end in a decision.">
+<meta property="og:image" content="https://dxpo.github.io/projects/netflix-infographic.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d6b66'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23f4f1ec' text-anchor='middle'%3EDO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ec,#161411);--ink:light-dark(#1f1c18,#ece7df);--mute:light-dark(#6b645a,#a39b8f);
+--panel:light-dark(#e7e1d7,#221f1b);--line:light-dark(#d4ccbf,#3a352e);--acc:light-dark(#1d6b66,#62b5ac);--accbg:light-dark(#d6e6e3,#1c2f2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav b{font-weight:700;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--acc)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 18px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 10px}
+h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:6px 0 10px}
+p{margin:0 0 14px;max-width:66ch}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--ink)}
+.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500}
+.btn.p{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111)}
+.btn:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fig{background:var(--panel);border-radius:14px;padding:clamp(20px,3vw,34px)}
+.fig .k{font-size:14px;color:var(--mute);margin-bottom:4px}
+.fig h3{margin-top:0}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin:12px 0;font-size:15px}
+.bar{height:34px;border-radius:5px;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--mute)}
+.bar i.a{background:var(--acc)}
+.row span:last-child{font-weight:700;text-align:end}
+.track{position:relative;height:12px;background:var(--line);border-radius:6px;margin:26px 0 8px}
+.track i{position:absolute;inset:0 auto 0 0;width:51.5%;background:var(--acc);border-radius:6px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0}
+.tag{font-size:14px;color:var(--acc);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;padding:0;list-style:none}
+.chips li{font-size:14px;background:var(--accbg);color:var(--ink);padding:4px 11px;border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;align-content:start}
+.stat{background:var(--panel);border-radius:10px;padding:16px}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;color:var(--acc)}
+.stat span{font-size:14px;color:var(--mute)}
+details{border-top:1px solid var(--line);margin-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:500;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:700}details[open] summary::before{content:"−"}
+details ul{margin:0 0 14px;padding-left:20px}
+details li{margin-bottom:6px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dark{background:var(--panel)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(18px,3vw,32px)}
+.grid3 h3{font-size:19px}
+.more{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--panel);border-radius:12px;padding:20px}.card p{font-size:15.5px;margin-bottom:8px}.card .tag{font-size:13px}
+.grid3 ul{margin:0;padding-left:18px}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.xp div{border-top:3px solid var(--ink);padding-top:14px}
+footer{font-size:15px}
+.draft{background:var(--accbg);font-size:14px;padding:10px max(5vw,16px);text-align:center}
+@media(max-width:820px){.hero,.case,.xp{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Dipo Oladimeji</b><a href="#work">Work</a><a href="#more">More</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+<div>
+<p class="mute" style="margin-bottom:10px">Akinola (Dipo) Oladimeji · Business analytics · Ottawa, ON</p>
+<h1>I like data best when it ends in a decision.</h1>
+<p class="lead">I'm Dipo, a business analytics student at Carleton who spends his workdays keeping payroll and schedules right for The Ottawa Hospital's 19,000+ staff. That job taught me that numbers matter most when someone has to act on them. These projects are how I practise that, in Tableau, SQL, Python and Excel.</p>
+<div class="btns"><a class="btn p" href="#work">See the case studies</a><a class="btn" href="https://www.linkedin.com/in/akinolaoladimeji">LinkedIn</a></div>
+</div>
+<figure class="fig" style="margin:0">
+<div class="k">Featured · Airbnb pricing, Queens NYC · <a href="https://public.tableau.com/app/profile/dipo.oladimeji/viz/AirbnbPricingShouldaQueensHostRenovate/ShouldSofiaRenovate">live Tableau dashboard</a></div>
+<h3>A $17k renovation pays for itself in about 188 booked nights.</h3>
+<div class="row"><span>Price today</span><div class="bar"><i style="width:61.7%"></i></div><span>$150</span></div>
+<div class="row"><span>After renovation</span><div class="bar"><i class="a" style="width:100%"></i></div><span>$243</span></div>
+<div class="track" aria-label="188 of 365 nights"><i></i></div>
+<div class="ticks"><span>0 nights</span><span>188: paid back</span><span>365</span></div>
+<p class="mute" style="font-size:14px;margin:14px 0 0">Median nightly price of comparable Queens listings, before and after adding a bedroom and bathroom.</p>
+</figure>
+</div></header>
+
+<section id="work" class="band" style="padding-top:0"><div class="wrap">
+<h2>Case studies</h2>
+<p class="mute">Each one starts with a real question someone would have to answer. Open "How I did it" for the data, the method and what I'd do next.</p>
+
+<article class="case">
+<div>
+<div class="tag">Pricing and investment · Tableau</div>
+<h3>Should a Queens host renovate before listing on Airbnb?</h3>
+<p>Sofia owns a 2-bed, 1-bath home in Queens. She wanted two answers: what to charge, and whether a $17k renovation would pay off. I compared her home with similar New York listings and put the answer on one screen she could read in a minute.</p>
+<p><strong>What I told her:</strong> go ahead. Start near $150, just under Astoria's $165 average, to win those first reviews, then move to about $240 once the work is done.</p>
+<ul class="chips"><li>Tableau Desktop</li><li>Calculated fields</li><li>Maps</li><li>Dashboard design</li><li>Outlier handling</li></ul>
+<details><summary>How I did it</summary><ul>
+<li>Data: New York City Airbnb listings (CSV). Removed $0 listings and anything over $1,000 a night as outliers.</li>
+<li>Used medians, not averages, because a few luxury listings pull the mean up (Bronx median is about $89 a night).</li>
+<li>Found her closest competition: Astoria, with about 23 homes like hers.</li>
+<li>Estimated host revenue as price × average stay × reviews; the top host (Sonder) earned an estimated $12.4M.</li>
+<li>Payback: about $90 more per night after Airbnb's 3% fee covers $17k in roughly 188 booked nights.</li>
+<li>Next with more time: add seasonality and occupancy data instead of the one-review-per-stay assumption.</li>
+<li class="mute">Context: Carleton BCom data visualization coursework, Nov 2026.</li>
+</ul></details>
+<div class="links"><a class="btn p" href="https://public.tableau.com/app/profile/dipo.oladimeji/viz/AirbnbPricingShouldaQueensHostRenovate/ShouldSofiaRenovate">Open the live dashboard</a><a class="btn" href="projects/airbnb-pricing/Airbnb_Queens_Pricing_Dashboard.twbx">Download workbook</a></div>
+</div>
+<div class="stats">
+<div class="stat"><b>+$93</b><span>more per night after renovation</span></div>
+<div class="stat"><b>188</b><span>booked nights to pay back $17k</span></div>
+<div class="stat"><b>~23</b><span>direct competitors in Astoria</span></div>
+<div class="stat"><b>$23.9M</b><span>estimated Airbnb fee revenue from NYC</span></div>
+</div>
+</article>
+
+<article class="case">
+<div>
+<div class="tag">Content analytics · Tableau · Team of four</div>
+<h3>New hits win the headlines. The back catalogue wins the hours.</h3>
+<p>What did the world actually watch on Netflix in the first half of 2026? Four of us dug through all 17,370 titles in Netflix's own engagement report and turned it into two Tableau dashboards and a one-page infographic for content and marketing teams.</p>
+<p><strong>My part:</strong> documented the data and calculated fields, wrote the overview and data sections, presented them, and designed the infographic on the right.</p>
+<p><strong>Finding:</strong> only 481 titles premiered in 2026 (under 3% of the catalogue), yet they earned almost one in five views, and 9 of the top 10 were new. Half of all viewing still went to older licensed titles, and titles released in every country got three times the median views of regional ones.</p>
+<ul class="chips"><li>Tableau</li><li>Data unions</li><li>Calculated fields</li><li>Infographic design</li><li>Storytelling</li></ul>
+<details><summary>How we did it</summary><ul>
+<li>Combined Netflix's separate Shows and Movies tables with a union so every title uses the same measures.</li>
+<li>Added calculated fields: runtime in minutes, runtime bands, release cohort, days available and views per day, which shows how fast a title caught on, not just how big it got.</li>
+<li>About two-thirds of titles had no release date. They turned out to be licensed titles worth half of all views, so I kept them as their own group instead of deleting them.</li>
+<li>Removed Netflix's "Other" roll-up rows and used Netflix's own definition of a view (hours watched ÷ runtime).</li>
+<li class="mute">Context: Carleton BCom data visualization team project, Dec 2026.</li>
+</ul></details>
+<div class="stats" style="margin-top:16px">
+<div class="stat"><b>17,370</b><span>titles analysed</span></div>
+<div class="stat"><b>22%</b><span>of views went to the top 1% of titles</span></div>
+<div class="stat"><b>3×</b><span>median views for global vs regional titles</span></div>
+</div>
+</div>
+<figure style="margin:0"><a href="projects/netflix-infographic.jpg"><img src="projects/netflix-infographic.jpg" alt="One-page infographic: New hits win the headlines, the back catalogue wins the hours. Netflix viewing, January to June 2026." style="width:100%;border-radius:10px;border:1px solid var(--line)"></a><figcaption class="mute" style="font-size:14px;margin-top:8px">The infographic I designed. Tap to open full size.</figcaption></figure>
+</article>
+
+<article class="case">
+<div>
+<div class="tag">Predictive modelling · Python</div>
+<h3>Predicting which funding applications get approved</h3>
+<p>Given 500 past funding applications, could I predict which new ones get approved? I took the data from messy to modelled: cleaning, checking outliers, testing which factors actually matter, then racing three models on data they had never seen.</p>
+<p><strong>What I found:</strong> the neural network won, with 95% accuracy on unseen applications and 82% of approvals caught. The decision tree looked perfect on the data it learned from (100%) but slipped to 94% on new data, a good reminder that a model has to prove itself on data it hasn't seen.</p>
+<ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>seaborn</li><li>Excel</li><li>Jupyter</li></ul>
+<details><summary>How I did it</summary><ul>
+<li>Cleaned text-stored money and percentage fields, converted the target to 1/0 and encoded product and region categories.</li>
+<li>Reviewed boxplots: outliers in Advertising, EstimatedGains and LabourForce were plausible business values, so I kept them.</li>
+<li>Kept only variables significantly correlated with approval (p &lt; 0.05), then scaled them.</li>
+<li>Split 2/3 train, 1/3 test (167 rows) and compared a decision tree, logistic regression and a neural network on accuracy, recall and AUC.</li>
+<li>Next with more time: cross-validation and turning missed approvals into a cost so the model choice reflects business impact.</li>
+<li class="mute">Context: Carleton BCom analytics coursework, Dec 2026.</li>
+</ul></details>
+<div class="links"><a class="btn p" href="https://github.com/dxpo/dxpo.github.io/blob/main/projects/grant-approval-model/grant_approval_model.ipynb">Notebook on GitHub</a></div>
+</div>
+<div class="fig" style="align-self:start">
+<div class="k">Test-set accuracy, 167 unseen applications</div>
+<div class="row"><span>Neural net</span><div class="bar"><i class="a" style="width:95%"></i></div><span>95%</span></div>
+<div class="row"><span>Decision tree</span><div class="bar"><i style="width:94%"></i></div><span>94%</span></div>
+<div class="row"><span>Logistic reg.</span><div class="bar"><i style="width:93%"></i></div><span>93%</span></div>
+<p class="mute" style="font-size:14px;margin:10px 0 0">Recall on approvals: 82%, 85% and 73%. AUC: 0.90, 0.91 and 0.85.</p>
+</div>
+</article>
+
+<article class="case">
+<div>
+<div class="tag">Database build · SQL Server · Team of four</div>
+<h3>Building a Premier League stats database that stays consistent</h3>
+<p>Our team designed OneFootballDB, an 18-table SQL Server database for teams, players, matches, transfers and fan follows. The question: can staff add, edit and delete records day to day without ever breaking the data?</p>
+<p><strong>My part:</strong> I loaded and tested all the data and built the front end staff would actually use. One script now rebuilds the whole database and loads 690 rows with zero errors.</p>
+<ul class="chips"><li>SQL Server</li><li>T-SQL</li><li>Relational design</li><li>Microsoft Access</li><li>ODBC</li><li>Testing</li></ul>
+<details><summary>How I did it</summary><ul>
+<li>Agreed the scope: two full seasons, all 20 clubs plus the 3 relegated ones, 10 referees and 25 test users, so "by season" reports return real results.</li>
+<li>Loaded tables parents-first in foreign-key order, and made the script re-runnable by dropping tables in reverse order first.</li>
+<li>Planted edge cases on purpose: scheduled matches with no score, a postponed match, a player transferred mid-window (Newcastle to Liverpool), and a stadium with no team.</li>
+<li>Linked Microsoft Access to SQL Server over ODBC and built team and match forms with add, save and delete. Swapped five ID fields for name drop-downs so nobody has to type an ID.</li>
+<li>Tested with temporary records and removed them after: teams went 23, 24, back to 23; matches 60, 61, back to 60. Foreign keys correctly blocked deleting a team that still had matches.</li>
+<li>Next with more time: replace approximate figures with verified FBref data and put a Tableau dashboard over the report queries.</li>
+<li class="mute">Context: Carleton BCom database design team project, Dec 2026. Database design and reports by teammates.</li>
+</ul></details>
+</div>
+<div class="stats">
+<div class="stat"><b>690</b><span>rows loaded with zero errors</span></div>
+<div class="stat"><b>18</b><span>related tables rebuilt in one run</span></div>
+<div class="stat"><b>5</b><span>ID fields turned into name drop-downs</span></div>
+</div>
+</article>
+</div></section>
+
+
+<section id="more" class="band" style="padding-top:0"><div class="wrap">
+<h2>More work</h2>
+<p class="mute">Smaller pieces that show how I choose a chart, structure a model or frame a decision.</p>
+<div class="grid3 more" style="margin-top:20px">
+<div class="card"><div class="tag">Tableau</div><h3>Which hotel complaints to fix first</h3><p>A Pareto chart showed three of five complaint types (cleaning, room service, registration) drive <strong>81.3%</strong> of all complaints, so that's where the fixes should go.</p></div>
+<div class="card"><div class="tag">Tableau · Chart makeover</div><h3>When did deals take too long to close?</h3><p>Rebuilt a cluttered dual-axis chart into one clear line with the 90-day target drawn from the data. It now shows at a glance that indirect sales missed in <strong>3 of 12 months</strong>: June, September and November.</p></div>
+<div class="card"><div class="tag">Excel · Scoring model</div><h3>Can lab chemistry predict a wine's grade?</h3><p>Built a weighted scoring model on 1,000 wines using z-scores, correlation weights and percentile classes. It placed <strong>95.2%</strong> of wines within one grade of the tasting panel; alcohol mattered most.</p></div>
+<div class="card"><div class="tag">Tableau · Chart choice</div><h3>Dumbbell or slope chart for airline growth?</h3><p>Built both from pivoted flight data with an LOD calculation to highlight the big carriers, then recommended the slope chart because smaller airlines' dots overlapped on the dumbbell.</p></div>
+<div class="card"><div class="tag">SQL Server</div><h3>25 sales questions for a trading company</h3><p>Top customers, best and worst products, worst sales month, best salesperson, revenue by region and items to re-order, all answered from the Northwind database with one consistent definition of net sales.</p><p><a href="https://github.com/dxpo/dxpo.github.io/blob/main/projects/northwind-sql/northwind_sales_analysis.sql">See the queries</a></p></div>
+<div class="card"><div class="tag">Decision analysis · Team of four</div><h3>Should Stellantis sell its Brampton plant as-is?</h3><p>Compared three options across six stakeholder groups and screened them against four pass/fail criteria, grounded in real figures ($529M committed, $24M offered back). I wrote the as-is option and the stakeholder matrix.</p></div>
+</div>
+</div></section>
+
+<section id="skills" class="band dark"><div class="wrap">
+<h2>Skills</h2>
+<div class="grid3" style="margin-top:20px">
+<div><h3>Analysis and BI</h3><ul><li>Tableau: dashboards, maps, LOD and table calculations, parameters</li><li>Power BI</li><li>Excel: pivots, INDEX/MATCH, scoring models, Power Query</li></ul></div>
+<div><h3>Data and code</h3><ul><li>SQL (SQL Server, T-SQL): joins, aggregation, constraints</li><li>Microsoft Access front ends over ODBC</li><li>Python: pandas, scikit-learn, seaborn</li><li>Database design and ERDs</li><li>Git and GitHub</li></ul></div>
+<div><h3>Business</h3><ul><li>Payroll and workforce scheduling</li><li>Budget monitoring</li><li>Systems analysis and design</li><li>Stakeholder liaison, Agile basics</li></ul></div>
+</div>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap">
+<h2>Experience</h2>
+<div class="xp" style="margin-top:20px">
+<div><h3>The Ottawa Hospital</h3><p class="mute">Scheduling Analyst / Staffing Assistant · Jun 2026 to present</p><p>Bi-weekly payroll processing for 19,000+ employees, scheduling through automated systems under union agreements, budget monitoring, and liaison between staff, HR and union reps.</p></div>
+<div><h3>Carleton University, Sprott School of Business</h3><p class="mute">BCom (Honours), Business Analytics · graduating June 2027</p><p>Data visualization, business analytics, database design, systems analysis, statistical models and IT infrastructure.</p></div>
+</div>
+</div></section>
+
+<footer id="contact" class="band dark"><div class="wrap">
+<h2>Let's talk</h2>
+<p>I'm looking for a full-time analytics role starting May 2027, or sooner if the fit is right. Ottawa first, happy anywhere in Canada, remote or hybrid. If something here sparked a question, I'd love to hear it.</p>
+<div class="btns"><a class="btn p" href="https://www.linkedin.com/in/akinolaoladimeji">LinkedIn</a><a class="btn" href="https://github.com/dxpo">GitHub</a><a class="btn" href="https://public.tableau.com/app/profile/dipo.oladimeji">Tableau Public</a></div>
+<p class="mute" style="margin-top:22px">Email: oladimejii.akinola@gmail.com</p>
+</div></footer>
+</body>
+</html>
