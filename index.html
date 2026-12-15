@@ -204,6 +204,30 @@ footer{font-size:15px}
 <div class="stat"><b>5</b><span>ID fields turned into name drop-downs</span></div>
 </div>
 </article>
+<article class="case">
+<div>
+<div class="tag">Volunteer · Operations audit · Church livestream</div>
+<h3>Why did the Sunday livestream keep going silent?</h3>
+<p>At RCCG myFather's House in Ottawa, where I lead a volunteer production team that grew from about 9 to 22 people, online viewers kept losing sound, but nobody knew how often or why. The question: how much audio are home viewers really missing, what causes it, and what should be fixed first?</p>
+<p><strong>My part:</strong> I commissioned and directed the audit, set the order of fixes, tested each fix in the building, and reported progress to church leadership with a problem-by-problem scorecard.</p>
+<ul class="chips"><li>Audio loudness (LUFS)</li><li>Root-cause analysis</li><li>Monitoring and alerting</li><li>OBS</li><li>YouTube Studio</li><li>Stakeholder reporting</li></ul>
+<details><summary>How it was done</summary><ul>
+<li>Reviewed the full 6 Dec 2026 stream (2 h 15 min) against the 29 Nov stream, minute by minute: loudness, digital silence, frozen video and black frames.</li>
+<li>Found a 14 min 46 s stretch of silence, six more dropouts of 6 to 8 seconds, and a sermon running 17 to 19 dB quieter than worship. The online giving appeal fell inside the silent stretch.</li>
+<li>Set a baseline for reach before any changes: 99 views (6 Dec), 86 views (29 Nov), 285 subscribers.</li>
+<li>Ranked every problem by how many viewers it hurt, free fixes first, hardware with rough prices, plus a one-page Sunday checklist.</li>
+<li>Root cause: the stream's sound computer had its input and output on two different audio devices, so the vocal channels went dead. Both now run on one device, and the fix held after a restart.</li>
+<li>Added monitoring so it can't fail quietly again: an alarm that flashes and beeps after 5 seconds of silence, plus automatic recording of every stream.</li>
+<li>Cleaned up the channel: playlists by service type and corrected details on 16 video descriptions.</li>
+<li class="mute">Next: one clean live Sunday with a silence check and view counts, to turn this into a full before-and-after comparison.</li>
+</ul></details>
+</div>
+<div class="stats">
+<div class="stat"><b>14:46</b><span>minutes of silent stream found in one service</span></div>
+<div class="stat"><b>17 to 19 dB</b><span>gap between sermon and worship audio</span></div>
+<div class="stat"><b>3 of 7</b><span>problems fixed by the next report, 2 more in progress</span></div>
+</div>
+</article>
 </div></section>
 
 
@@ -233,6 +257,7 @@ footer{font-size:15px}
 <h2>Experience</h2>
 <div class="xp" style="margin-top:20px">
 <div><h3>The Ottawa Hospital</h3><p class="mute">Scheduling Analyst / Staffing Assistant · Jun 2026 to present</p><p>Bi-weekly payroll processing for 19,000+ employees, scheduling through automated systems under union agreements, budget monitoring, and liaison between staff, HR and union reps.</p></div>
+<div><h3>RCCG myFather's House, Ottawa</h3><p class="mute">Production Team Lead (volunteer) · Jan 2024 to present</p><p>Lead a volunteer production team that grew from about 9 to 22 people, running livestream, cameras, sound, lights and screens for weekly services and events.</p></div>
 <div><h3>Carleton University, Sprott School of Business</h3><p class="mute">BCom (Honours), Business Analytics · graduating June 2027</p><p>Data visualization, business analytics, database design, systems analysis, statistical models and IT infrastructure.</p></div>
 </div>
 </div></section>
