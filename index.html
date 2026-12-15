@@ -78,7 +78,7 @@ footer{font-size:15px}
 .draft{background:var(--accbg);font-size:14px;padding:10px max(5vw,16px);text-align:center}
 @media(max-width:820px){.hero,.case,.xp{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
-</style>
+.ba{padding-left:1.1em;margin:.4em 0 1em}.ba li{margin:.45em 0}</style>
 </head>
 <body>
 <nav><div class="wrap"><b>Dipo Oladimeji</b><a href="#work">Work</a><a href="#more">More</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
@@ -206,26 +206,23 @@ footer{font-size:15px}
 </article>
 <article class="case">
 <div>
-<div class="tag">Volunteer · Operations audit · Church livestream</div>
+<div class="tag">Volunteer leadership · Operations · Church production</div>
 <h3>The livestream asked for donations with the sound off</h3>
-<p>At RCCG myFather's House in Ottawa, where I lead a volunteer production team that grew from about 9 to 22 people, online viewers kept losing sound, and nobody knew how often or why. When we measured it, one service had 15 minutes of dead air, and the giving appeal landed right in the middle of it. The question became: what is this costing us, what causes it, and what do we fix first?</p>
-<p><strong>My part:</strong> I commissioned and directed the audit, set the order of fixes, tested each fix in the building, and reported progress to church leadership with a problem-by-problem scorecard.</p>
-<ul class="chips"><li>Baselines and metrics</li><li>Root-cause analysis</li><li>Prioritising by impact</li><li>Monitoring and alerting</li><li>Stakeholder reporting</li></ul>
-<details><summary>How it was done</summary><ul>
-<li>Reviewed the full 6 Dec 2026 stream (2 h 15 min) against the 29 Nov stream, minute by minute: loudness, digital silence, frozen video and black frames.</li>
-<li>Found a 14 min 46 s stretch of silence, six more dropouts of 6 to 8 seconds, and a sermon running 17 to 19 dB quieter than worship. The online giving appeal fell inside the silent stretch.</li>
-<li>Set a baseline for reach before any changes: 99 views (6 Dec), 86 views (29 Nov), 285 subscribers.</li>
-<li>Ranked every problem by how many viewers it hurt, free fixes first, hardware with rough prices, plus a one-page Sunday checklist.</li>
-<li>Root cause: the stream's sound computer had its input and output on two different audio devices, so the vocal channels went dead. Both now run on one device, and the fix held after a restart.</li>
-<li>Added monitoring so it can't fail quietly again: an alarm that flashes and beeps after 5 seconds of silence, plus automatic recording of every stream.</li>
-<li>Cleaned up the channel: playlists by service type and corrected details on 16 video descriptions.</li>
-<li class="mute">Next: one clean live Sunday with a silence check and view counts, to turn this into a full before-and-after comparison.</li>
-</ul></details>
+<p>I lead the volunteer production team at RCCG myFather's House in Ottawa. When we measured our Sunday stream, online viewers had lost 15 minutes of one service, right through the giving appeal. So I led a rebuild of how the whole production runs.</p>
+<p><strong>Before and after:</strong></p>
+<ul class="ba">
+<li><b>Livestream:</b> silent for 15 minutes with nobody noticing. <b>Now:</b> cause found and fixed, an alarm after 5 seconds of silence, and every stream recorded.</li>
+<li><b>Scripture on screen:</b> operators couldn't find the passage in time. <b>Now:</b> an AI speech tool I led the build of listens to the pastor and suggests the passage. A person still approves every slide.</li>
+<li><b>Computers:</b> four production machines, no backups, settings changed by accident. <b>Now:</b> all four on remote support, with dated backups and simple change rules.</li>
+<li><b>Lighting:</b> a confusing desk and flashing panels. <b>Now:</b> the fault is fixed, and there's one button per moment of the service.</li>
+<li><b>Leadership:</b> no view of the work. <b>Now:</b> a progress report with a problem-by-problem scorecard.</li>
+</ul>
+<ul class="chips"><li>Root-cause analysis</li><li>Process design</li><li>Automation</li><li>Change control</li><li>Stakeholder reporting</li><li>Team leadership</li></ul>
 </div>
 <div class="stats">
-<div class="stat"><b>15 min</b><span>of one service lost to online viewers, including the giving appeal</span></div>
-<div class="stat"><b>99</b><span>views per service set as the baseline to beat</span></div>
-<div class="stat"><b>3 of 7</b><span>problems fixed by the next report, 2 more in progress</span></div>
+<div class="stat"><b>9 to 22</b><span>volunteers as the team grew</span></div>
+<div class="stat"><b>3 of 7</b><span>problems fixed by the first report, 2 more in progress</span></div>
+<div class="stat"><b>4</b><span>production computers now backed up</span></div>
 </div>
 </article>
 </div></section>
